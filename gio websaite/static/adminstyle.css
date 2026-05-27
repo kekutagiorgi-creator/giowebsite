@@ -1,0 +1,44 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0b1220;
+    color: white;
+}
+
+h1 {
+    text-align: center;
+    color: #38bdf8;
+    margin-top: 20px;
+}
+
+.stats-box, .chart-box {
+    width: 60%;
+    margin: 20px auto;
+    padding: 20px;
+
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    border: 1px solid #38bdf8;
+
+    text-align: center;
+}
+
+.admin-box {
+    width: 60%;
+    margin: 10px auto;
+    padding: 15px;
+
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+}
+
+.delete-btn {
+    color: red;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.block-btn {
+    color: orange;
+    text-decoration: none;
+}

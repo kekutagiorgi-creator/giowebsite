@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='adminstyle.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>📊 Admin Dashboard</h1>
+
+<!-- 🔥 STATS -->
+<div class="stats-box">
+    <h2>📩 Messages: <span id="msg">{{ msg_count }}</span></h2>
+    <h2>👀 Visits: <span id="vis">{{ visit_count }}</span></h2>
+    <h2>🌍 Unique: <span id="uni">{{ unique_visits }}</span></h2>
+    <h2>👥 Live Users: <span id="live">{{ live_users }}</span></h2>
+</div>
+
+<!-- 📊 CHART -->
+<div class="chart-box">
+    <h2>📈 Live Analytics</h2>
+    <canvas id="chart"></canvas>
+</div>
+
+<!-- 📩 MESSAGES -->
+<h2 style="text-align:center;">Messages</h2>
+
+{% for msg in messages %}
+<div class="admin-box">
+
+    <p><b>ID:</b> {{ msg[0] }}</p>
+    <p><b>Name:</b> {{ msg[1] }}</p>
+    <p><b>Email:</b> {{ msg[2] }}</p>
+    <p><b>Message:</b> {{ msg[3] }}</p>
+
+    <a href="/delete/{{ msg[0] }}" class="delete-btn">🗑 Delete</a>
+
+</div>
+{% endfor %}
+
+<!-- 🌍 RECENT VISITS -->
+<h2 style="text-align:center;">Recent Visits</h2>
+
+{% for v in recent_visits %}
+<div class="admin-box">
+
+    <p><b>IP:</b> {{ v[1] }}</p>
+    <p><b>Country:</b> {{ v[3] }}</p>
+    <p><b>Time:</b> {{ v[4] }}</p>
+
+    <a href="/block/{{ v[1] }}" class="block-btn">🚫 Block IP</a>
+
+</div>
+{% endfor %}
+
+<!-- 🔥 LIVE STATS SCRIPT -->
+<script>
+async function updateStats() {
+    const res = await fetch("/api/stats");
+    const data = await res.json();
+
+    document.getElementById("msg").innerText = data.messages;
+    document.getElementById("vis").innerText = data.visits;
+    document.getElementById("uni").innerText = data.unique;
+    document.getElementById("live").innerText = data.live;
+}
+
+setInterval(updateStats, 3000);
+updateStats();
+</script>
+
+<!-- 📊 CHART SCRIPT -->
+<script>
+const ctx = document.getElementById("chart");
+
+let chart = new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Visits",
+            data: [],
+            borderColor: "#38bdf8",
+            fill: false
+        }]
+    }
+});
+
+async function updateChart() {
+    const res = await fetch("/api/stats");
+    const data = await res.json();
+
+    const time = new Date().toLocaleTimeString();
+
+    chart.data.labels.push(time);
+    chart.data.datasets[0].data.push(data.visits);
+
+    if (chart.data.labels.length > 10) {
+        chart.data.labels.shift();
+        chart.data.datasets[0].data.shift();
+    }
+
+    chart.update();
+}
+
+setInterval(updateChart, 3000);
+</script>
+
+</body>
+</html>

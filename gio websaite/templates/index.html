@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Giorgi Developer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>👨‍💻 Giorgi Dev</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/login">Admin</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <div class="hero">
+        <div>
+            <h1>Giorgi</h1>
+            <h2>Web Developer</h2>
+            <p>Python • Flask • Frontend</p>
+        </div>
+
+        <div class="dev-icon">💻</div>
+    </div>
+
+    <!-- WHAT I DO -->
+    <div class="grid">
+
+        <div class="box">
+            <h3>🔥 What I Do</h3>
+            <p>Modern Websites</p>
+            <p>Backend Systems</p>
+            <p>Online Shops</p>
+        </div>
+
+        <div class="box">
+            <h3>🚀 Skills</h3>
+            <p>Python</p>
+            <p>Flask</p>
+            <p>HTML / CSS</p>
+        </div>
+
+        <div class="box">
+            <h3>📩 Contact</h3>
+
+            <form action="/contact" method="POST">
+                <input name="name" placeholder="Name" required>
+                <input name="email" placeholder="Email" required>
+                <textarea name="message" placeholder="Message"></textarea>
+                <button type="submit">Send</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
